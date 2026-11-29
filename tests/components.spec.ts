@@ -220,10 +220,15 @@ describe('JinSegmentedControl', () => {
     expect(inputs).toHaveLength(2)
     expect((inputs[1]?.element as HTMLInputElement).checked).toBe(true)
     expect(inputs.map((input) => input.attributes('tabindex'))).toEqual(['-1', '0'])
-    /* The raised pill covers exactly one segment and sits on the selected one. */
+    /* The raised pill occupies the selected segment's grid column; segments
+       are content-sized, so placement is all the component promises. */
     const thumb = wrapper.get('.jin-segmented__thumb')
-    expect(thumb.attributes('style')).toContain('width: 50%')
-    expect(thumb.attributes('style')).toContain('translateX(100%)')
+    expect(thumb.attributes('style')).toContain('grid-column: 2')
+    const segments = wrapper.findAll('.jin-segmented__segment')
+    expect(segments.map((segment) => segment.attributes('style'))).toEqual([
+      'grid-column: 1;',
+      'grid-column: 2;',
+    ])
   })
 
   it('selects on change and emits the value once', async () => {

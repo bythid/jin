@@ -1912,12 +1912,14 @@
 
 /* ------------------------------------------------------- segmented control */
 
-/* One pill per option on a sunken track. The raised pill is a single layer
-   sized and moved by percentages of the inner track (the component supplies
-   them), so the count is open and nothing here divides by it. The inset is
-   a fixed 2px, not a function of --jin-border-width: the track gap is layout,
-   not decoration, and scaling it with the theme's stroke width assumed 1px
-   borders — on the thick-stroke themes (claymorphism, brutalism,
+/* One pill per option on a sunken track. Each segment is a grid column sized
+   to its own label (min-content) with 1fr growth, so a stretched host still
+   divides the leftover width evenly. The raised pill is a grid item placed in
+   the checked column — its geometry is CSS-owned and self-corrects on resize
+   and font load; the component flips it across columns via useFlipMove. The
+   inset is a fixed 2px, not a function of --jin-border-width: the track gap
+   is layout, not decoration, and scaling it with the theme's stroke width
+   assumed 1px borders — on the thick-stroke themes (claymorphism, brutalism,
    neubrutalism, 3px) it collapsed the pill below its own label. */
 .jin-segmented {
   --jin-segmented-inset: 2px;
@@ -1949,28 +1951,47 @@
 .jin-segmented__inner {
   position: relative;
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  /* 外层被拉宽时（独占一栏的宿主布局）内层跟着铺满，段才等分整条胶囊；
-     内容宽度下 flex 不生效，胶囊仍贴内容。 */
+  /* Content-sized base: a one-character segment must not inherit the width of
+     the widest label. The max must be auto, not 1fr — fr re-sizes every track
+     to the same fr share whenever the host stretches the control, which erases
+     the content difference again; an auto max keeps the base and divides the
+     leftover width equally on top of it. Columns are placed explicitly by the
+     component, so no auto-flow is needed. */
+  grid-auto-columns: minmax(min-content, auto);
   flex: 1 1 auto;
   min-width: 0;
 }
 
 .jin-segmented__thumb {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
+  /* In flow, so its box is the checked column's grid area and stays CSS-owned
+     on resize and font load. It must never carry a definite inline width: the
+     columns are content-sized, so an animated width would feed back into the
+     track sizing and drag the whole row along each flip frame. The slide moves
+     a relative left offset, not a transform: a composited transform animation
+     promotes the pill to its own layer and re-rasterizes the labels above it
+     from subpixel to grayscale anti-aliasing — the glyphs shimmer for the
+     length of the promotion. A left offset is main-thread animated and never
+     enters track sizing. */
+  position: relative;
+  grid-row: 1;
   box-sizing: border-box;
-  background: var(--jin-surface-raised, #fff);
+  /* The fill defaults to --jin-surface-raised, the same token panels paint
+     with. The selected read then rests on the fill-to-track boundary where
+     the pill crosses the sunken track. A loud border (the 3px thick-stroke
+     themes) severs that boundary, and with fill equal to the panel colour
+     the interior reads as a hole in the track — clearest on claymorphism
+     dark, where the user judges the selected pill to be a different size
+     from its own light-mode counterpart. Such themes set
+     --jin-segmented-thumb-surface to a tone of its own; the pill then reads
+     solid, matching the light modes. */
+  background: var(--jin-segmented-thumb-surface, var(--jin-surface-raised, #fff));
   border: var(--jin-border-width, 1px) var(--jin-border-style, solid) var(--jin-border-color, #d3dae7);
   border-radius: var(--jin-radius-full, 999px);
-  transition: transform var(--jin-duration-fast, 120ms) var(--jin-easing-standard, ease),
-    width var(--jin-duration-fast, 120ms) var(--jin-easing-standard, ease);
+  transition: left var(--jin-duration-fast, 120ms) var(--jin-easing-standard, ease);
 }
 
 .jin-segmented__segment {
+  grid-row: 1;
   position: relative;
   z-index: 1;
   display: inline-flex;
@@ -1987,8 +2008,11 @@
 }
 
 .jin-segmented__segment--checked {
+  /* Colour only. A weight change would alter the glyph metrics, and on
+     content-sized tracks that re-spreads the whole row on every selection;
+     synthetic medium faces also render unevenly across CJK system fonts. The
+     pill carries the state; colour alone never has to. */
   color: var(--jin-text, #101828);
-  font-weight: var(--jin-font-weight-medium, 500);
 }
 
 .jin-segmented__segment--disabled {

@@ -434,8 +434,12 @@ radio inputs, so screen readers announce them as actual radio buttons.
 A single-select pill group for switching between a small set of peer options. Implemented over
 native radio inputs in one group, so the group is one tab stop and screen readers announce actual
 radios; arrows move and select while skipping disabled segments. The selected segment is marked by
-the raised pill plus the text weight, not by colour alone. `tooltip` renders as the native `title`;
+the raised pill and the text colour, never by colour alone. `tooltip` renders as the native `title`;
 the accessible name stays the label.
+
+Each segment sizes to its own label, so a one-character segment is not stretched to the widest
+label's width; when the host stretches the control, the leftover width divides evenly across the
+segments. The raised pill slides between segments and snaps instead when reduced motion is on.
 
 The number of segments is open. It is meant for two to five options: past that the labels compete
 for width and a select or tabs is the better control.

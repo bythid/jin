@@ -613,7 +613,7 @@ export const ZH_MESSAGES: Record<MessageKey, string> = {
   'forms.radio.optionInherit': '继承父级',
   'forms.segmented.title': '分段控件',
   'forms.segmented.note':
-    '架在原生 radio 输入之上的单选胶囊组：整组只有一个 tab 停靠点，方向键移动并选中，禁用的段会被跳过。抬起的胶囊是单独一层、按百分比移动，段数不受限。',
+    '架在原生 radio 输入之上的单选胶囊组：整组只有一个 tab 停靠点，方向键移动并选中，禁用的段会被跳过。每段按自己的标签定宽，抬起的胶囊是一层由网格放置的独立图层，段数不受限。',
   'forms.segmented.view': '显示方式',
   'forms.segmented.list': '列表',
   'forms.segmented.grid': '平铺',

@@ -628,7 +628,7 @@ export const EN_MESSAGES = {
   'forms.radio.optionInherit': 'Inherit from parent',
   'forms.segmented.title': 'Segmented control',
   'forms.segmented.note':
-    'A single-select pill group over native radio inputs: one tab stop, arrows move and select, disabled segments are skipped. The raised pill is one layer moved by percentages, so the count is open.',
+    'A single-select pill group over native radio inputs: one tab stop, arrows move and select, disabled segments are skipped. Segments size to their own labels and the raised pill is one grid-placed layer, so the count is open.',
   'forms.segmented.view': 'View mode',
   'forms.segmented.list': 'List',
   'forms.segmented.grid': 'Grid',

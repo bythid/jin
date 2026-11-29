@@ -28,6 +28,14 @@
   --jin-text-subtle: #b8b8b8;
   --jin-text-on-accent: #1a0505;
 
+  /* component tuning — JinSegmentedControl
+     The thumb's fill defaults to --jin-surface-raised, which is also the
+     panel colour, so the selected segment reads as a 1px outline around a
+     hole while the light mode shows a solid pill. Filling the thumb with the
+     border tone turns the same silhouette into a solid gray step — the
+     read the light file already gives. */
+  --jin-segmented-thumb-surface: #2c2c2c;
+
   /* border & shape */
   --jin-border-color: #2c2c2c;
   --jin-border-color-strong: #6e6e6e;

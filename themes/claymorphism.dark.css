@@ -30,6 +30,15 @@
   --jin-text-subtle: #92a5bd;
   --jin-text-on-accent: #0d2135;
 
+  /* component tuning — JinSegmentedControl
+     The thumb's fill defaults to --jin-surface-raised, which is also the
+     panel colour. Under clay's 3px border the pill's fill-to-track boundary
+     is severed and the selected segment reads as a hollow ring — a different
+     shape from the solid pill the light mode shows. Lifting the fill onto
+     the border tone makes the pill read solid; the border then blends into
+     the fill, exactly as it blends into white in the light file. */
+  --jin-segmented-thumb-surface: #2c3d58;
+
   /* border & shape */
   --jin-border-color: #2c3d58;
   --jin-border-color-strong: #48618a;

@@ -4,13 +4,16 @@
  *
  * Built over native radio inputs in one group, so screen readers announce real
  * radio buttons and the browser keeps the group to one tab stop. Arrow keys
- * move and select, skipping disabled segments. The raised pill behind the
- * selected label is one layer whose width and offset are percentages of the
- * inner track, so the number of segments is open.
+ * move and select, skipping disabled segments. Each segment sizes to its own
+ * label. The raised pill behind the selected label is one grid item placed in
+ * the checked column, so its geometry is CSS-owned at all times; useFlipMove
+ * slides it across with a main-thread relative offset — the row's layout and
+ * the labels' rasterization never see the animation.
  */
 import { computed, ref, useId } from 'vue'
 import { nextRovingIndex, type RovingKey } from '../core/roving'
 import type { Size } from '../core/types'
+import { useFlipMove } from '../composables/useFlipMove'
 
 export interface SegmentedItem {
   value: string
@@ -47,8 +50,14 @@ const emit = defineEmits<{
 const generated = useId()
 const groupName = computed(() => props.name || `jin-segmented-${generated}`)
 const root = ref<HTMLElement | null>(null)
+const thumb = ref<HTMLElement | null>(null)
 
 const checkedIndex = computed(() => props.items.findIndex((item) => item.value === props.modelValue))
+
+/* The pill is placed by grid column; this flips it across when the column
+   changes. Geometry itself stays CSS-owned, so it corrects itself on resize,
+   font load and item changes without this composable ever running. */
+useFlipMove(thumb, () => checkedIndex.value)
 
 const enabledIndexes = computed(() =>
   props.items.map((item, index) => (item.disabled ? -1 : index)).filter((index) => index >= 0),
@@ -60,13 +69,6 @@ const tabStopIndex = computed(() => {
   if (checkedIndex.value >= 0 && !props.items[checkedIndex.value]?.disabled) return checkedIndex.value
   return enabledIndexes.value[0] ?? -1
 })
-
-const segmentWidth = computed(() => (props.items.length > 0 ? 100 / props.items.length : 100))
-
-const thumbStyle = computed(() => ({
-  width: `${segmentWidth.value}%`,
-  transform: `translateX(${Math.max(checkedIndex.value, 0) * 100}%)`,
-}))
 
 function inputs(): HTMLInputElement[] {
   const element = root.value
@@ -111,14 +113,16 @@ function onKeydown(event: KeyboardEvent, index: number): void {
     <div class="jin-segmented__inner">
       <span
         v-if="checkedIndex >= 0"
+        ref="thumb"
         class="jin-segmented__thumb"
-        :style="thumbStyle"
+        :style="{ gridColumn: checkedIndex + 1 }"
         aria-hidden="true"
       />
       <label
         v-for="(item, index) in props.items"
         :key="item.value"
         class="jin-segmented__segment"
+        :style="{ gridColumn: index + 1 }"
         :class="{
           'jin-segmented__segment--checked': item.value === props.modelValue,
           'jin-segmented__segment--disabled': item.disabled || props.disabled,
