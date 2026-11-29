@@ -50,6 +50,12 @@ Fixed:
   selection, and synthetic medium faces render unevenly across CJK system fonts. State is carried
   by the pill and the text colour, never by colour alone.
 
+- **`JinSegmentedControl`: the flipping pill no longer escapes the capsule on the overshoot-easing
+  themes.** Claymorphism's back-out easing carries the pill past its target column, and from an
+  end column that lands outside the capsule. The capsule now clips at its rounded wall instead of
+  taming the easing, so the overshoot reads as the pill pressing into the track's mould; themes
+  without an overshoot easing render pixel-identically.
+
 ## [0.7.1] — 2026-11-28
 
 Fixed:

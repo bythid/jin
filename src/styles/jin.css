@@ -1932,6 +1932,11 @@
   background: var(--jin-surface-sunken, #e9edf5);
   border: var(--jin-border-width, 1px) var(--jin-border-style, solid) var(--jin-border-color, #d3dae7);
   border-radius: var(--jin-radius-full, 999px);
+  /* Overshoot easings (the claymorphism back-out standard) carry the flipping
+     pill past its target column, and from an end column that lands outside
+     the frame. Clip at the rounded wall instead of taming the easing: the
+     overshoot reads as the pill pressing into the track's mould. */
+  overflow: clip;
 }
 
 .jin-segmented--sm {
