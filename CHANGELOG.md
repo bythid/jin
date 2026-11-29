@@ -20,6 +20,36 @@ what it contains. Entries are written for the application that has to react — 
 that only shows up in an unusual host layout, because that is the kind of change that costs
 downstream an afternoon.
 
+## [0.7.2] — 2026-11-29
+
+Fixed:
+
+- **`JinSegmentedControl`: the selected pill no longer reads as a hollow ring on the dark themes
+  whose border outranks its fill.** The thumb's fill is `--jin-surface-raised`, the same token the
+  surrounding panel paints with, so the pill's read rests on the fill-to-track boundary it forms
+  crossing the sunken track. On claymorphism dark that boundary is severed by the 3px border, and
+  with fill equal to the panel colour the interior reads as a hole: the selected pill looks like a
+  larger outlined circle than the solid pill the same theme shows in light mode. minimalism &
+  swiss style dark has the same read one border narrower. The stylesheet now resolves the fill
+  through `--jin-segmented-thumb-surface` (default unchanged: `--jin-surface-raised`), and the two
+  dark files set it to their border tone, which turns the same silhouette into a solid pill.
+  Thirteen of fifteen themes render pixel-identically; nothing changes in any light mode.
+
+- **`JinSegmentedControl`: segments size to their own labels, and the pill slide no longer shakes
+  the row.** The tracks were equal 1fr columns under a percentage-sized pill, so a one-character
+  segment inherited the widest label's width and the selected pill sat around it with a
+  character-width of dead space on each side. Tracks are now content-sized
+  (`minmax(min-content, auto)`); a stretched host still divides the leftover width equally across
+  the segments, which 1fr would have flattened back to equal columns. The pill is an in-flow grid
+  item placed in the checked column — its geometry stays CSS-owned on resize and font load — and
+  the slide animates a relative `left` offset: no inline width (it fed back into the content-sized
+  tracks and dragged the row along every frame) and no composited transform (it promoted the pill
+  to its own layer, re-rasterizing the labels from subpixel to grayscale anti-aliasing, so the
+  glyphs shimmered after the animation ended). The checked segment also keeps its normal weight
+  now: a weight change alters glyph metrics, which re-spread content-sized tracks on every
+  selection, and synthetic medium faces render unevenly across CJK system fonts. State is carried
+  by the pill and the text colour, never by colour alone.
+
 ## [0.7.1] — 2026-11-28
 
 Fixed:
