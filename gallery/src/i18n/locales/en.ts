@@ -628,7 +628,7 @@ export const EN_MESSAGES = {
   'forms.radio.optionInherit': 'Inherit from parent',
   'forms.segmented.title': 'Segmented control',
   'forms.segmented.note':
-    'A single-select pill group over native radio inputs: one tab stop, arrows move and select, disabled segments are skipped. Segments size to their own labels and the raised pill is one grid-placed layer, so the count is open.',
+    'A single-select pill group over native radio inputs: one tab stop, arrows move and select, disabled segments are skipped. segmentWidth chooses how a stretched track divides: "content" sizes each segment to its label and shares the leftover equally, "equal" gives every segment the same share. The raised pill is one grid-placed layer, so the count is open.',
   'forms.segmented.view': 'View mode',
   'forms.segmented.list': 'List',
   'forms.segmented.grid': 'Grid',
@@ -647,6 +647,13 @@ export const EN_MESSAGES = {
   'forms.segmented.alignRight': 'Right',
   'forms.segmented.alignJustify': 'Justify',
   'forms.segmented.alignDistribute': 'Distribute',
+  'forms.segmented.widthContent': 'content — each segment keeps its label width.',
+  'forms.segmented.widthEqual': 'equal — every segment takes the same share.',
+  'forms.segmented.widthContentAria': 'Content-width segments',
+  'forms.segmented.widthEqualAria': 'Equal-width segments',
+  'forms.segmented.themeLight': 'Light',
+  'forms.segmented.themeDark': 'Dark',
+  'forms.segmented.themeSystem': 'Follow system',
   'forms.switch.title': 'Switch',
   'forms.switch.note':
     'On/off with role=switch, so assistive technology announces the state as on or off rather than true or false.',

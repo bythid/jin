@@ -65,6 +65,8 @@ const segmentedSmall = ref<string | null>('grid')
 const segmentedDensity = ref<string | null>('comfortable')
 const segmentedViewFour = ref<string | null>('columns')
 const segmentedAlign = ref<string | null>('center')
+const segmentedWidthContent = ref<string | null>('system')
+const segmentedWidthEqual = ref<string | null>('system')
 const toggledOn = ref(true)
 const toggledOff = ref(false)
 const bio = ref('')
@@ -107,6 +109,15 @@ const segmentedAlignItems = computed(() => [
   { value: 'right', label: t('forms.segmented.alignRight') },
   { value: 'justify', label: t('forms.segmented.alignJustify') },
   { value: 'distribute', label: t('forms.segmented.alignDistribute') },
+])
+
+/* The two width modes are compared side by side, so the options are
+   deliberately uneven: `equal` changes nothing when every label already
+   measures the same. */
+const segmentedWidthItems = computed(() => [
+  { value: 'light', label: t('forms.segmented.themeLight') },
+  { value: 'dark', label: t('forms.segmented.themeDark') },
+  { value: 'system', label: t('forms.segmented.themeSystem') },
 ])
 
 // Static on purpose: filterable lists usually arrive from the application
@@ -476,7 +487,7 @@ const searchHint = computed(() =>
     </DemoSection>
 
     <DemoSection id="segmented" :title="t('forms.segmented.title')" :note="t('forms.segmented.note')">
-      <div class="gallery-grid gallery-grid--two">
+      <div class="gallery-grid gallery-grid--two" style="width: 100%">
         <JinSegmentedControl
           v-model="segmentedView"
           :items="segmentedViewItems"
@@ -509,6 +520,32 @@ const searchHint = computed(() =>
           :items="segmentedAlignItems"
           :aria-label="t('forms.segmented.five')"
         />
+
+        <div>
+          <p class="gallery-muted" style="margin: 0 0 var(--jin-space-2)">
+            {{ t('forms.segmented.widthContent') }}
+          </p>
+          <JinSegmentedControl
+            v-model="segmentedWidthContent"
+            :items="segmentedWidthItems"
+            segment-width="content"
+            style="width: 100%"
+            :aria-label="t('forms.segmented.widthContentAria')"
+          />
+        </div>
+
+        <div>
+          <p class="gallery-muted" style="margin: 0 0 var(--jin-space-2)">
+            {{ t('forms.segmented.widthEqual') }}
+          </p>
+          <JinSegmentedControl
+            v-model="segmentedWidthEqual"
+            :items="segmentedWidthItems"
+            segment-width="equal"
+            style="width: 100%"
+            :aria-label="t('forms.segmented.widthEqualAria')"
+          />
+        </div>
       </div>
     </DemoSection>
 

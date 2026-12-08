@@ -613,7 +613,7 @@ export const ZH_MESSAGES: Record<MessageKey, string> = {
   'forms.radio.optionInherit': '继承父级',
   'forms.segmented.title': '分段控件',
   'forms.segmented.note':
-    '架在原生 radio 输入之上的单选胶囊组：整组只有一个 tab 停靠点，方向键移动并选中，禁用的段会被跳过。每段按自己的标签定宽，抬起的胶囊是一层由网格放置的独立图层，段数不受限。',
+    '架在原生 radio 输入之上的单选胶囊组：整组只有一个 tab 停靠点，方向键移动并选中，禁用的段会被跳过。segmentWidth 决定被拉宽的轨道如何分配：“content” 让每段保持标签定宽、剩余宽度均分，“equal” 让每段均分。抬起的胶囊是一层由网格放置的独立图层，段数不受限。',
   'forms.segmented.view': '显示方式',
   'forms.segmented.list': '列表',
   'forms.segmented.grid': '平铺',
@@ -632,6 +632,13 @@ export const ZH_MESSAGES: Record<MessageKey, string> = {
   'forms.segmented.alignRight': '右',
   'forms.segmented.alignJustify': '两端',
   'forms.segmented.alignDistribute': '分散',
+  'forms.segmented.widthContent': 'content——每段保持标签宽度。',
+  'forms.segmented.widthEqual': 'equal——每段均分轨道。',
+  'forms.segmented.widthContentAria': '按内容定宽的分段',
+  'forms.segmented.widthEqualAria': '均匀定宽的分段',
+  'forms.segmented.themeLight': '浅色',
+  'forms.segmented.themeDark': '深色',
+  'forms.segmented.themeSystem': '跟随系统',
   'forms.switch.title': '开关',
   'forms.switch.note':
     '开/关，角色是 role=switch，所以辅助技术朗读的是“开”或“关”，而不是 true 或 false。',
