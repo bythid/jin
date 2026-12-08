@@ -5,7 +5,9 @@
  * Built over native radio inputs in one group, so screen readers announce real
  * radio buttons and the browser keeps the group to one tab stop. Arrow keys
  * move and select, skipping disabled segments. Each segment sizes to its own
- * label. The raised pill behind the selected label is one grid item placed in
+ * label; `segmentWidth="equal"` divides the track evenly instead, and in both
+ * cases the track hugs its content until the host gives it more width. The
+ * raised pill behind the selected label is one grid item placed in
  * the checked column, so its geometry is CSS-owned at all times; useFlipMove
  * slides it across with a main-thread relative offset — the row's layout and
  * the labels' rasterization never see the animation.
@@ -31,6 +33,10 @@ const props = withDefaults(
     disabled?: boolean
     name?: string
     ariaLabel?: string
+    /** `content` sizes each segment to its own label; `equal` gives every
+     *  segment the same share of the track. A segment never shrinks below its
+     *  label, so an equal split only happens once the track is wide enough. */
+    segmentWidth?: 'content' | 'equal'
   }>(),
   {
     modelValue: null,
@@ -39,6 +45,7 @@ const props = withDefaults(
     disabled: false,
     name: '',
     ariaLabel: '',
+    segmentWidth: 'content',
   },
 )
 
@@ -105,7 +112,13 @@ function onKeydown(event: KeyboardEvent, index: number): void {
   <div
     ref="root"
     class="jin-segmented"
-    :class="[`jin-segmented--${props.size}`, { 'jin-segmented--disabled': props.disabled }]"
+    :class="[
+      `jin-segmented--${props.size}`,
+      {
+        'jin-segmented--disabled': props.disabled,
+        'jin-segmented--equal': props.segmentWidth === 'equal',
+      },
+    ]"
     role="radiogroup"
     :aria-label="props.ariaLabel || undefined"
     :aria-disabled="props.disabled ? 'true' : undefined"

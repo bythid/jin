@@ -1967,6 +1967,15 @@
   min-width: 0;
 }
 
+/* Equal segments: every column takes the same share of the track. The floor
+   stays max-content rather than 1fr alone, because an equal share below a
+   segment's own label would cut that label; the split is therefore even only
+   once the track is wide enough for it, and a narrower track keeps the wide
+   segments at their content width and gives the rest to the narrow ones. */
+.jin-segmented--equal .jin-segmented__inner {
+  grid-auto-columns: minmax(max-content, 1fr);
+}
+
 .jin-segmented__thumb {
   /* In flow, so its box is the checked column's grid area and stays CSS-owned
      on resize and font load. It must never carry a definite inline width: the

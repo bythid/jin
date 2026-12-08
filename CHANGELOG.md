@@ -20,6 +20,18 @@ what it contains. Entries are written for the application that has to react — 
 that only shows up in an unusual host layout, because that is the kind of change that costs
 downstream an afternoon.
 
+## [0.8.0] — 2026-12-08
+
+Added:
+
+- **`JinSegmentedControl`: `segmentWidth` picks how the track divides.** `'content'` (the default,
+  unchanged) sizes each segment to its own label and divides only the leftover width, which is what
+  the control did before. `'equal'` gives every segment the same share of the track, for a host that
+  lays the control across a row and wants the options to read as one unit rather than as two
+  differently sized pills. A segment never shrinks below its own label, so the even split shows up
+  once the track is wide enough for it, and a narrower track keeps the wide segments at label width.
+  Nothing changes for a host that does not pass the prop.
+
 ## [0.7.2] — 2026-11-29
 
 Fixed:

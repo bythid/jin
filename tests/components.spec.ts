@@ -22,6 +22,7 @@ import JinButtonIdx from '../src/components/JinButton.vue'
 import JinToastRegion from '../src/components/JinToastRegion.vue'
 import { JinUI } from '../src/index'
 import { createOverlayController } from '../src/composables/useOverlay'
+import stylesheetSource from '../src/styles/jin.css?raw'
 import type { TreeNode } from '../src/core/tree'
 
 function withPlugin(component: unknown, options: Record<string, unknown> = {}) {
@@ -268,6 +269,21 @@ describe('JinSegmentedControl', () => {
   it('applies the size modifier', () => {
     const wrapper = mount(JinSegmentedControl, { props: { modelValue: 'list', items, size: 'sm' } })
     expect(wrapper.classes()).toContain('jin-segmented--sm')
+  })
+
+  /* jsdom computes no grid, so the split is pinned where it lives: the modifier
+     class the component sets, and the track rule in the shipped sheet. */
+  it('divides the track evenly only when segmentWidth asks for it', () => {
+    const content = mount(JinSegmentedControl, { props: { modelValue: 'list', items } })
+    const equal = mount(JinSegmentedControl, {
+      props: { modelValue: 'list', items, segmentWidth: 'equal' },
+    })
+    expect(content.classes()).not.toContain('jin-segmented--equal')
+    expect(equal.classes()).toContain('jin-segmented--equal')
+
+    const source = stylesheetSource.replace(/\/\*[\s\S]*?\*\//g, '')
+    const rule = /\.jin-segmented--equal \.jin-segmented__inner \{([^}]*)\}/.exec(source)
+    expect(rule?.[1]).toContain('grid-auto-columns: minmax(max-content, 1fr)')
   })
 })
 

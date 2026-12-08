@@ -430,6 +430,7 @@ radio inputs, so screen readers announce them as actual radio buttons.
 | `name` | `string` | Form name for the underlying radio inputs; generated when omitted |
 | `disabled` | `boolean` | |
 | `ariaLabel` | `string` | The group's accessible name |
+| `segmentWidth` | `'content' \| 'equal'` | Default `'content'`: each segment sizes to its label. `'equal'` gives every segment the same share of the track |
 
 A single-select pill group for switching between a small set of peer options. Implemented over
 native radio inputs in one group, so the group is one tab stop and screen readers announce actual
@@ -439,7 +440,11 @@ the accessible name stays the label.
 
 Each segment sizes to its own label, so a one-character segment is not stretched to the widest
 label's width; when the host stretches the control, the leftover width divides evenly across the
-segments. The raised pill slides between segments and snaps instead when reduced motion is on.
+segments. `segmentWidth="equal"` divides the track itself evenly instead — a segment still never
+shrinks below its own label, so the even split appears once the track is wide enough for it, and a
+narrower track keeps the wide segments at label width. Either way the track hugs its content until
+the host gives it more width. The raised pill slides between segments and snaps instead when
+reduced motion is on.
 
 The number of segments is open. It is meant for two to five options: past that the labels compete
 for width and a select or tabs is the better control.
